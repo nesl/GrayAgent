@@ -1,0 +1,14 @@
+{
+ "_comment": "Closed model through an OpenAI-compatible endpoint. Set OPENAI_BASE_URL and OPENAI_API_KEY in the environment (never write a key here). The endpoint used for the chapter did not accept temperature / seed / max_tokens, so they are omitted (not reproducible).",
+ "base_url": "https://api.example.invalid/v1",
+ "model": "gpt-6.2-sol",
+ "api_key": "SET-OPENAI_API_KEY",
+ "timeout_s": 3600.0,
+ "omit_params": [
+  "temperature",
+  "seed",
+  "max_tokens",
+  "extra_body"
+ ],
+ "label": "gpt-6.2-sol via an OpenAI-compatible endpoint; provider default reasoning effort; no temperature / seed / max_tokens"
+}

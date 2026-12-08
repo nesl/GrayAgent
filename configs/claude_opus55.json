@@ -1,0 +1,14 @@
+{
+ "_comment": "Claude model run with --interface mcp: the loop runs inside the Claude Code CLI ('claude -p') with the two tools as native MCP tools; only 'model' is used (login = the CLI's own; CC_CONFIG_DIR / CC_CLAUDE optional). base_url / api_key are unused placeholders.",
+ "base_url": "http://unused.invalid/v1",
+ "model": "claude-opus-5-5",
+ "api_key": "unused",
+ "timeout_s": 3600.0,
+ "omit_params": [
+  "temperature",
+  "seed",
+  "max_tokens",
+  "extra_body"
+ ],
+ "label": "claude-opus-5-5 via Claude Code CLI (MCP-native tools); CLI default thinking / effort; no temperature / seed / max_tokens"
+}

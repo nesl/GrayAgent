@@ -1,0 +1,382 @@
+{
+ "name": "TQP",
+ "method": "TQP: offline policy search (training-time oracle) + model verbalisation",
+ "seed": 0,
+ "words": 247,
+ "tokens_qwen3.6": 347,
+ "tokens_qwen3.8": 347,
+ "valid": true,
+ "content_check": "ok",
+ "strategy_sha256": "6a100c4c73da620d0b3dcf3fbadeb4690c896504727bb5aaaf8f64d24ff8c871",
+ "usage": {
+  "completion_tokens": 4432,
+  "prompt_tokens": 4852,
+  "total_tokens": 9284,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "seconds": 816.0,
+ "search_table": [
+  {
+   "fam": "AC",
+   "n": 3,
+   "example": "Let region R consist of junctions J100, J93, J96 and the directed segments whose both ends are in R. Total time in R = total time on those segments during 0 <= t <= 80 s (clipped to the window; a vehicle may enter and leave several times). Compare vehicle A (plate XR-A, white sedan) (first) with vehicle C (plate XR-C, white sedan) (second). Possible values: \"first_longer\", \"second_longer\", \"equal\".",
+   "mean_M": 1.3333333333333333,
+   "named_in_q": 3,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 3,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 3,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 1,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 3,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 3,
+    "plate cameras first anywhere, then by distance to named junctions": 2
+   }
+  },
+  {
+   "fam": "AT",
+   "n": 6,
+   "example": "At what time did vehicle A (plate XR-A, white sedan) first pass through junction J96 during 0 < t <= 80 s? For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.",
+   "mean_M": 1.6666666666666667,
+   "named_in_q": 6,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 4,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 4,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 4,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 3,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 4,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 4,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 4,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 4,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "CA",
+   "n": 3,
+   "example": "Which junctions did vehicle A (plate XR-A) pass (at least once during 0 < t <= 80 s) that vehicle C (plate XR-C) did not pass during 0 < t <= 80 s? The first plate sighting at t = 0 is not a pass. Decide each junction jointly: 'must' = true in every consistent world, 'may' = true in some consistent world but not all.",
+   "mean_M": 2.6666666666666665,
+   "named_in_q": 0,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 0,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 0,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 0,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 0,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 0,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 0,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 0,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 0,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 0,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "CB",
+   "n": 4,
+   "example": "Which junctions did both vehicle A (plate XR-A) and vehicle C (plate XR-C) pass (each at least once during 0 < t <= 80 s)? The first plate sighting at t = 0 is not a pass. Decide each junction jointly: 'must' = true in every consistent world, 'may' = true in some consistent world but not all.",
+   "mean_M": 2.75,
+   "named_in_q": 0,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 1,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 0,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 1,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 0,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 1,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 0,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "DJ",
+   "n": 3,
+   "example": "How many different junctions did vehicle B (plate XR-B, red suv) pass at least once during 0 < t <= 80 s? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. (A junction passed several times counts once.)",
+   "mean_M": 2.0,
+   "named_in_q": 0,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 2,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 2,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "DU",
+   "n": 6,
+   "example": "How many seconds did vehicle C (plate XR-C, white sedan) take from its first pass through junction J119 (0 < t <= 80 s) to its first pass through junction J102 after that (also by t = 80 s)? For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.",
+   "mean_M": 3.0,
+   "named_in_q": 6,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 4,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 2,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 2,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "FS",
+   "n": 4,
+   "example": "How many seconds passed between the first and the second time vehicle A (plate XR-A, white sedan) passed junction J91? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. If the second pass did not happen by 80 s, the event did not happen (use may_not_happen). For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.",
+   "mean_M": 1.75,
+   "named_in_q": 4,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 4,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 4,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 4,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 3,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 4,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 4,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 4,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 4,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "G1",
+   "n": 3,
+   "example": "Let X be the vehicle (A, B or C) whose first pass of junction J100 came earliest, counting only passes with 0 < t <= 80 s. How many times did X pass junction J91 during 0 < t <= 80 s? Possible values: a count (0, 1, 2, ...); \"tie\" if two or more vehicles have exactly the same earliest first-pass time at J100 (X is then not defined and no count is given); \"no_vehicle\" if no vehicle passed J100 during 0 < t <= 80 s. Which vehicle X is may itself be uncertain: X and its count are determined in the same world, and the answer set covers every consistent world. A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.",
+   "mean_M": 1.6666666666666667,
+   "named_in_q": 3,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 0,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 0,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 0,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 1,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 1,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "G3",
+   "n": 2,
+   "example": "How many times did vehicle A (plate XR-A, white sedan) pass junction J93 strictly after its first pass of junction J91 and strictly before its second pass of J91? Both bounds are strict; the second pass of J91 is its first pass of J91 strictly after the first one. If it did not pass J91 at least twice during 0 < t <= 80 s, answer \"not_twice\". Possible values: a count (0, 1, 2, ...) or \"not_twice\". A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.",
+   "mean_M": 1.0,
+   "named_in_q": 2,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 1,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 2,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "IR",
+   "n": 4,
+   "example": "Let X be the vehicle whose first pass of junction J100 (during 0 < t <= 80 s) came earliest among all vehicles. After that pass, did X pass junction J91 (by t = 80 s)? Possible values: \"yes\", \"no\", \"tie\" (two or more vehicles share the earliest first pass of the junction, so X is not defined), \"no_vehicle\" (no vehicle passed J100 by 80 s). Which vehicle X is may itself be uncertain; the answer set covers every consistent world. A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.",
+   "mean_M": 1.5,
+   "named_in_q": 4,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 0,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 0,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 0,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 1,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 1,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "IV",
+   "n": 5,
+   "example": "Consider the time interval from the first time vehicle A (plate XR-A, white sedan) passed junction J91 (0 < t <= 80 s) to the first time after that it passed junction J100. Which of the other vehicles (B, C) passed junction J112 strictly inside that interval?",
+   "mean_M": 1.8,
+   "named_in_q": 5,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 5,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 4,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 5,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 1,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 5,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 4,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "OR",
+   "n": 2,
+   "example": "Event 1 = the first time vehicle A (plate XR-A, white sedan) passed junction J91; event 2 = the first time vehicle B (plate XR-B, red suv) passed junction J112 (both counted only within 0 < t <= 80 s). Which happened first? Possible values: \"first_event\" (event 1 strictly earlier), \"second_event\" (event 2 strictly earlier), \"simultaneous\" (both happened, at exactly the same time), \"not_both\" (at least one of the two events did not happen by 80 s).",
+   "mean_M": 1.5,
+   "named_in_q": 2,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 2,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 2,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "PO",
+   "n": 4,
+   "example": "Events: e1 = the first pass of vehicle A (plate XR-A, white sedan) at junction J96; e2 = the first pass of vehicle B (plate XR-B, red suv) at junction J110; e3 = the first pass of vehicle C (plate XR-C, white sedan) at junction J119 (each only within 0 < t <= 80 s). For each pair (e1, e2), (e1, e3), (e2, e3), which relations are possible: \"before\" (the first event strictly earlier), \"after\" (strictly later), \"simultaneous\" (both happened, at exactly the same time), \"not_both\" (at least one of the two did not happen by 80 s)? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.",
+   "mean_M": 2.25,
+   "named_in_q": 4,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 4,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 0,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 0,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 1,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "PS",
+   "n": 2,
+   "example": "On which directed road segments could vehicle B (plate XR-B, red suv) be at time t = 40 s? (A vehicle is on segment P>Q between its arrival at P and its next arrival at Q.)",
+   "mean_M": 1.0,
+   "named_in_q": 0,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 1,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 2,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 1,
+    "plate cameras first anywhere, then by distance to named junctions": 0
+   }
+  },
+  {
+   "fam": "RC",
+   "n": 2,
+   "example": "How many times did vehicle A (plate XR-A, white sedan) pass through junction J91 during 0 < t <= 80 s? (Every arrival at J91 in that window counts once; the first plate sighting at t = 0 does not count.)",
+   "mean_M": 1.5,
+   "named_in_q": 2,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 1,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 2,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "RS",
+   "n": 2,
+   "example": "Which junctions did vehicle A (plate XR-A, white sedan) pass at least twice during 0 < t <= 80 s? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. Every junction of the map is a candidate.",
+   "mean_M": 1.0,
+   "named_in_q": 0,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 2,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 2,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 2,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "RT",
+   "n": 5,
+   "example": "Let region R consist of junctions J100, J91, J93 and the directed road segments whose both ends are in R. During 0 <= t <= 80 s, how many seconds in total did vehicle A (plate XR-A, white sedan) spend driving on segments inside R? Time on a segment counts from the departure at one R junction to the arrival at the other (clipped to the window); time on any other segment does not count. The vehicle may enter and leave R several times. If it never drives inside R, the total is 0 (an event that always happens: answer may_not_happen = false). For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.",
+   "mean_M": 2.2,
+   "named_in_q": 5,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 5,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 5,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 4,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 3,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 4,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 5,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 5,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 4,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "SQ",
+   "n": 3,
+   "example": "Which vehicles, during 0 < t <= 80 s, passed junction J91, later passed junction J93, and after that passed junction J91 again?",
+   "mean_M": 1.0,
+   "named_in_q": 3,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 3,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 3,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 0,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 0,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 1,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 1,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 1,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  },
+  {
+   "fam": "YX",
+   "n": 3,
+   "example": "After the first time vehicle A (plate XR-A, white sedan) passed junction J93, how many times did it pass junction J91 (passes at times strictly after that first pass of J93, up to 80 s)? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. If it never passed J93 by 80 s, the answer is 0.",
+   "mean_M": 1.3333333333333333,
+   "named_in_q": 3,
+   "cov": {
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind": 3,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance": 3,
+    "nearest along the asked vehicle's heading at t = 0; any sensor kind": 2,
+    "nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance": 2,
+    "nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance": 2,
+    "nearest to either a named junction or the asked vehicle's heading; any sensor kind": 3,
+    "nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance": 3,
+    "nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance": 3,
+    "plate cameras first anywhere, then by distance to named junctions": 1
+   }
+  }
+ ]
+}

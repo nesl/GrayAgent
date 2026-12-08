@@ -1,0 +1,35 @@
+{
+ "group": "L_qwen36",
+ "rule": ", per (class, model) group of valid candidates (at most 3), each evaluated ONCE on dev_manifest.json\n(53 development inputs) with the neutral wrapper, seed 0, frozen tools / budget / runner / scorer v1:\n  metric      Joint count (EC and ES), all 53 inputs\n  tie-break   1) more ES correct;  2) fewer premature stops (F1 + F2-E, failure_decomp.py);  3) lower mean number of\n              queries;  4) fewer words;  5) lower candidate index",
+ "candidates": [
+  {
+   "name": "L_qwen36_c1",
+   "tag": "dev_qwen36_l-c1_seed0",
+   "valid": true,
+   "check": "ok",
+   "words": 353,
+   "tokens_qwen3.6": 441,
+   "tokens_qwen3.8": 441,
+   "n": 53,
+   "joint": 25,
+   "c2a": 32,
+   "premature": 11,
+   "mean_q": 2.0
+  },
+  {
+   "name": "L_qwen36_c2",
+   "tag": "dev_qwen36_l-c2_seed0",
+   "valid": true,
+   "check": "ok",
+   "words": 327,
+   "tokens_qwen3.6": 431,
+   "tokens_qwen3.8": 431,
+   "n": 53,
+   "joint": 26,
+   "c2a": 35,
+   "premature": 8,
+   "mean_q": 2.7358490566037736
+  }
+ ],
+ "selected": "L_qwen36_c2"
+}

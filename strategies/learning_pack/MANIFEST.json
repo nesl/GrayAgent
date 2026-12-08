@@ -1,0 +1,60 @@
+{
+ "version": "learning_pack (views)",
+ "fixed": "2026-11-21 PST, before any H / AH / L candidate; supersedes the unsplit pack of commit 76dfc336, which no author or run used",
+ "words_limit": 500,
+ "files": {
+  "task.md": "be804ced712fde58d8a53e41ff3a6f0735206c6eb3e38a37137ee2e93632f51d",
+  "tools.json": "9975bf49287fd9c6b9b5a41fee8cfd0377be433820ba68b2e5d8d19595a12e0f",
+  "brief.md": "fcdbc762971dd4ac2ff5ccbe9bfe9a6986dba4ba8e50b0b972f131bd72d3014f",
+  "learning_attempts_AB.md": "80c520fdcfa6089d6fde6eb45ec970a4c6f30c73a4e44e48d851b68aee56bfcf",
+  "learning_attempts_qwen36.md": "9a437a2e2d371a90aec962be395e6560398957815ebdd8512d2b750a9bb3eeb2",
+  "learning_attempts_qwen38.md": "6276ddf7872d58d25f267c35871c67a0dd88e26c0670d4b30a025c408a26ddf0"
+ },
+ "views": {
+  "H_AH": {
+   "files": [
+    "task.md",
+    "tools.json",
+    "brief.md",
+    "learning_attempts_AB.md"
+   ],
+   "sha256": "6b3f7b7c3a7570f6213450813636a5433b25939ff3a9c4cf17e049676bceefbe"
+  },
+  "L_qwen36": {
+   "files": [
+    "task.md",
+    "tools.json",
+    "brief.md",
+    "learning_attempts_qwen36.md"
+   ],
+   "sha256": "fd52653e6a6df191543f44295ed50284d7a78537162cd32cd154a0e8d2e52fc2"
+  },
+  "L_qwen38": {
+   "files": [
+    "task.md",
+    "tools.json",
+    "brief.md",
+    "learning_attempts_qwen38.md"
+   ],
+   "sha256": "fa70c93c3b58ab22c3bb99f059d9b74500b1a7b8e12d477d0561955605c92784"
+  }
+ },
+ "view_use": {
+  "H_AH": "human-only and agent-assisted human authors (same fixed experience pool of both agents)",
+  "L_qwen36": "formal L induction by Qwen3.6 from its OWN 23 attempts only",
+  "L_qwen38": "formal L induction by Qwen3.8 from its OWN 23 attempts only"
+ },
+ "agents": {
+  "Agent A": "learn_qwen36_native_seed0",
+  "Agent B": "learn_qwen38_native_seed0"
+ },
+ "attempts": {
+  "Agent A": 23,
+  "Agent B": 23
+ },
+ "learning_worlds": [
+  "MT|T05|195000",
+  "MT|T05|195500"
+ ],
+ "excluded": "development-world material and results; everything from the frozen v1.0 test"
+}

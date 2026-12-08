@@ -1,0 +1,11 @@
+**“passed junction J?”, “first/second pass of…”, “compare vehicles at…”, “let region R consist of…”, “time spent in…”**: Query sensors sorted by physical proximity to the named junctions or region boundaries. If no junction is named, query sensors nearest along the subject vehicle’s heading at t=0. Treat all sensor kinds equally; break ties arbitrarily. Always request full [0, now] windows. Stop when logs restrict the answer to a single value or fixed bounds.
+
+**“Which junctions/segments did vehicle… pass?”, “On which directed road segments could vehicle be at t=…”, multi-vehicle traversal lists**: Apply the proximity rule above. If no junction is named, start at the queried vehicle’s initial heading vector, then expand outward to nearby map nodes. Equalize across sensor kinds. Always request full [0, now] windows. Stop when all candidate paths/junctions are confirmed or ruled out.
+
+GENERAL RULES:
+- Only query if additional evidence could eliminate remaining answer options.
+- Always fetch complete [0, now] intervals; truncated logs miss crossings.
+- Before submitting, enumerate every world consistent with your records and static topology. Report exactly the intersection of valid answers across all such worlds; never assert mere possibilities as certainties.
+- If ambiguity persists and queries remain, select the closest unqueried sensor intersecting an undefined trajectory gap or conflicting branch.
+- Avoid over-indexing on plate cameras; junction-proximate event, presence, radar, and appearance devices yield higher positional precision and typically form the deciding set.
+- Call submit_answer only when certainty is achieved or the 5-call limit forces a conclusion.

@@ -1,0 +1,15 @@
+1. Based on the question, first try to determine how many vehicles are involved.
+
+2. Based on the question, check whether the sensors at the location relevant to solving the question have all been queried. If not, prioritize querying sensors at that location. Also consider sensors where an involved vehicle's possible routes split.
+
+3. Choose sensors by what their log can settle, not by type. An anonymous log (event, presence, radar, appearance) at the right junction is often enough, since the closed world and speed limits restrict which vehicle made each record. Do not sweep plate cameras far from the vehicles' reachable routes.
+
+4. If there is uncertainty, explicitly list the uncertainties and identify which sensors could be queried to resolve them. If there is no remaining uncertainty, then answer the question. Answer without querying only if the records you hold already rule out every alternative.
+
+5. A complete log without a matching record proves no passage there in that window. A junction whose log you do not hold proves nothing; never treat "not observed" as "did not happen".
+
+6. If multiple vehicles are involved, try to determine the possible trajectory of each vehicle. If some sensor observations cannot be reliably assigned to a specific vehicle, carefully consider whether the evidence supports a unique answer or only a set of possible answers.
+
+7. Before submitting, test every allowed value, including ties, simultaneity and the event not happening: keep it if some world consistent with all records produces it, drop it if records exclude it. For time ranges, take the extremes over all feasible routes and speeds.
+
+8. For complex questions involving multiple times, multiple time intervals, multiple locations, or similar components, first identify and extract those components, formulate the problem as an explicit multi-step task, and solve it step by step.

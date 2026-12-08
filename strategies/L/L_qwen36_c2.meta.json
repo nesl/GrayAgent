@@ -1,0 +1,37 @@
+{
+ "name": "L_qwen36_c2",
+ "class": "L",
+ "model": "qwen3.6-35b-a3b",
+ "config_file": "configs/qwen36.json",
+ "seed": 1,
+ "candidate": 2,
+ "pack": "learning_pack (views)",
+ "view": "L_qwen36",
+ "view_sha256": "fd52653e6a6df191543f44295ed50284d7a78537162cd32cd154a0e8d2e52fc2",
+ "view_files_sha256": {
+  "task.md": "be804ced712fde58d8a53e41ff3a6f0735206c6eb3e38a37137ee2e93632f51d",
+  "tools.json": "9975bf49287fd9c6b9b5a41fee8cfd0377be433820ba68b2e5d8d19595a12e0f",
+  "brief.md": "fcdbc762971dd4ac2ff5ccbe9bfe9a6986dba4ba8e50b0b972f131bd72d3014f",
+  "learning_attempts_qwen36.md": "9a437a2e2d371a90aec962be395e6560398957815ebdd8512d2b750a9bb3eeb2"
+ },
+ "prompt_sha256": "9d65484547a233190cf3456635043af51c97dd6a9876c380eca60f0639b92423",
+ "strategy_sha256": "fef7ec8ad9c421a048d1c402745540223257bdbaf1a1110092aa0379921fc696",
+ "words": 327,
+ "tokens_qwen3.6": 430,
+ "tokens_qwen3.8": 430,
+ "markers_found": true,
+ "content_check": "ok",
+ "valid": true,
+ "invalid_reason": null,
+ "finish_reason": "stop",
+ "usage": {
+  "completion_tokens": 2643,
+  "prompt_tokens": 10430,
+  "total_tokens": 13073,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "seconds": 18.2,
+ "generated_utc": "2026-11-22T11:32:50Z",
+ "source": "induced by qwen3.6-35b-a3b (seed 1) from view L_qwen36 of learning_pack (views) (its own learning attempts) only; no edit"
+}

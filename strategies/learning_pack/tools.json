@@ -1,0 +1,47 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "query_observations",
+   "description": "Retrieve the records of one sensor in a time window, with a completeness statement.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sensor_id": {
+      "type": "string"
+     },
+     "start_time": {
+      "type": "number"
+     },
+     "end_time": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "sensor_id",
+     "start_time",
+     "end_time"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "submit_answer",
+   "description": "Give the final answer (ends the question).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "answer": {
+      "type": "object",
+      "description": "the answer JSON object in the required answer format"
+     }
+    },
+    "required": [
+     "answer"
+    ]
+   }
+  }
+ }
+]

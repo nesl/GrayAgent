@@ -1,0 +1,10 @@
+# Python 3.11 (tested with 3.11.15). Versions pinned from the environment used for the chapter's experiments.
+openai==2.52.0          # OpenAI-compatible chat client (vLLM server or another OpenAI-compatible endpoint)
+z3-solver==4.15.4.0     # reference solver (labels, scoring)
+numpy==2.3.5
+# Figures only (grayagent.analysis.figures); the chapter figures were built with matplotlib 3.9.2.
+matplotlib==3.9.2
+# Optional: token counts in the L-candidate selection record (grayagent.methods.select_strategy).
+# transformers==5.14.1
+# Serving the open models (separate GPU environment; not needed for CPU-only scoring / analysis):
+# vllm==0.26.0

@@ -1,0 +1,134 @@
+You are improving your own approach to a task you have practised: answering questions about vehicles on a road network from sensor records, with at most 5 calls of query_observations(sensor_id, start_time, end_time) per question.
+
+# Task given to the agent
+
+You answer questions about vehicles on a road network from sensor records. You start with some records and may retrieve more with query_observations. Reason only from the map, the stated assumptions and the records you hold; consider every world consistent with them. Report exactly what the evidence you hold allows: neither more certain nor less certain than it is. When you are done, call submit_answer with the answer JSON.
+
+# Querying
+You may call query_observations(sensor_id, start_time, end_time) at most 5 times in total for this question. A call returns every record of that sensor with start_time <= t <= end_time (clipped to the sensor's queryable range [0, t_now] s (t_now is stated in each question)), followed by a coverage statement: the log is complete for that window. Sensors whose complete log is already listed above return nothing new. Query only when the result could change your answer; you may answer without querying. Give your final answer by calling submit_answer with the answer JSON object in the answer format above.
+
+
+An offline analysis of many training questions (TRAINING-ONLY: it used hidden data that you will NOT have when answering) found, for each question, a small "deciding set" of sensors whose complete [0, now] logs fix the answer as precisely as all logs would. It then tested simple query orderings that use only information visible in the question and the map, and counted how often the first 5 sensors of each ordering contain a full deciding set. In your own unguided attempts on these training questions you stopped without any query in 28 of 66 questions, and 75% of your queries went to plate cameras, while 82% of deciding sensors are event cameras, presence detectors, radars or appearance cameras at or next to the junctions named in the question.
+
+Query orderings tested (each takes sensors in this order, full windows):
+  O1: nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); any sensor kind
+  O2: nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); anonymous / appearance sensors before plate cameras at equal distance
+  O3: nearest to the junctions named in the question (if none is named: nearest along the asked vehicle's heading at t = 0); plate cameras before other kinds at equal distance
+  O4: nearest along the asked vehicle's heading at t = 0; any sensor kind
+  O5: nearest along the asked vehicle's heading at t = 0; anonymous / appearance sensors before plate cameras at equal distance
+  O6: nearest along the asked vehicle's heading at t = 0; plate cameras before other kinds at equal distance
+  O7: nearest to either a named junction or the asked vehicle's heading; any sensor kind
+  O8: nearest to either a named junction or the asked vehicle's heading; anonymous / appearance sensors before plate cameras at equal distance
+  O9: nearest to either a named junction or the asked vehicle's heading; plate cameras before other kinds at equal distance
+  O10: plate cameras first anywhere, then by distance to named junctions
+
+### Question type 1 (3 training questions; a junction is named in 3 of them; the deciding set has 1.3 sensors on average)
+Example wording (junction names hidden): Let region R consist of junctions J?, J?, J? and the directed segments whose both ends are in R. Total time in R = total time on those segments during 0 <= t <= 80 s (clipped to the window; a vehicle may enter and leave several times). Compare vehicle A (plate XR-A, white sedan) (first) with vehicle C (plate XR-C, white sedan) (second). Possible values: "first_longer", "second_longer", "equal".
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  3/3 (best): O1 O2 O3 O7 O8 O9
+  2/3: O10
+  1/3: O4 O5 O6
+### Question type 2 (6 training questions; a junction is named in 6 of them; the deciding set has 1.7 sensors on average)
+Example wording (junction names hidden): At what time did vehicle A (plate XR-A, white sedan) first pass through junction J? during 0 < t <= 80 s? For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  4/6 (best): O1 O2 O3 O6 O7 O8 O9
+  3/6: O4 O5
+  1/6: O10
+### Question type 3 (3 training questions; a junction is named in 0 of them; the deciding set has 2.7 sensors on average)
+Example wording (junction names hidden): Which junctions did vehicle A (plate XR-A) pass (at least once during 0 < t <= 80 s) that vehicle C (plate XR-C) did not pass during 0 < t <= 80 s? The first plate sighting at t = 0 is not a pass. Decide each junction jointly: 'must' = true in every consistent world, 'may' = true in some consistent world but not all.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  0/3 (best): O1 O2 O3 O4 O5 O6 O7 O8 O9 O10
+### Question type 4 (4 training questions; a junction is named in 0 of them; the deciding set has 2.8 sensors on average)
+Example wording (junction names hidden): Which junctions did both vehicle A (plate XR-A) and vehicle C (plate XR-C) pass (each at least once during 0 < t <= 80 s)? The first plate sighting at t = 0 is not a pass. Decide each junction jointly: 'must' = true in every consistent world, 'may' = true in some consistent world but not all.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  1/4 (best): O1 O2 O4 O5 O7 O8
+  0/4: O3 O6 O9 O10
+### Question type 5 (3 training questions; a junction is named in 0 of them; the deciding set has 2.0 sensors on average)
+Example wording (junction names hidden): How many different junctions did vehicle B (plate XR-B, red suv) pass at least once during 0 < t <= 80 s? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. (A junction passed several times counts once.)
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/3 (best): O1 O2 O3 O4 O5 O6 O7 O8 O9
+  0/3: O10
+### Question type 6 (6 training questions; a junction is named in 6 of them; the deciding set has 3.0 sensors on average)
+Example wording (junction names hidden): How many seconds did vehicle C (plate XR-C, white sedan) take from its first pass through junction J? (0 < t <= 80 s) to its first pass through junction J? after that (also by t = 80 s)? For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  4/6 (best): O2
+  2/6: O1 O3 O4 O5 O6 O7 O8 O9
+  0/6: O10
+### Question type 7 (4 training questions; a junction is named in 4 of them; the deciding set has 1.8 sensors on average)
+Example wording (junction names hidden): How many seconds passed between the first and the second time vehicle A (plate XR-A, white sedan) passed junction J?? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. If the second pass did not happen by 80 s, the event did not happen (use may_not_happen). For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  4/4 (best): O1 O2 O3 O6 O7 O8 O9
+  3/4: O4 O5
+  0/4: O10
+### Question type 8 (3 training questions; a junction is named in 3 of them; the deciding set has 1.7 sensors on average)
+Example wording (junction names hidden): Let X be the vehicle (A, B or C) whose first pass of junction J? came earliest, counting only passes with 0 < t <= 80 s. How many times did X pass junction J? during 0 < t <= 80 s? Possible values: a count (0, 1, 2, ...); "tie" if two or more vehicles have exactly the same earliest first-pass time at J? (X is then not defined and no count is given); "no_vehicle" if no vehicle passed J? during 0 < t <= 80 s. Which vehicle X is may itself be uncertain: X and its count are determined in the same world, and the answer set covers every consistent world. A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/3 (best): O1 O2 O3
+  1/3: O7 O8 O9 O10
+  0/3: O4 O5 O6
+### Question type 9 (2 training questions; a junction is named in 2 of them; the deciding set has 1.0 sensors on average)
+Example wording (junction names hidden): How many times did vehicle A (plate XR-A, white sedan) pass junction J? strictly after its first pass of junction J? and strictly before its second pass of J?? Both bounds are strict; the second pass of J? is its first pass of J? strictly after the first one. If it did not pass J? at least twice during 0 < t <= 80 s, answer "not_twice". Possible values: a count (0, 1, 2, ...) or "not_twice". A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/2 (best): O1 O2 O3 O6 O7 O8 O9
+  1/2: O4 O5
+  0/2: O10
+### Question type 10 (4 training questions; a junction is named in 4 of them; the deciding set has 1.5 sensors on average)
+Example wording (junction names hidden): Let X be the vehicle whose first pass of junction J? (during 0 < t <= 80 s) came earliest among all vehicles. After that pass, did X pass junction J? (by t = 80 s)? Possible values: "yes", "no", "tie" (two or more vehicles share the earliest first pass of the junction, so X is not defined), "no_vehicle" (no vehicle passed J? by 80 s). Which vehicle X is may itself be uncertain; the answer set covers every consistent world. A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/4 (best): O1 O2 O3
+  1/4: O7 O8 O9 O10
+  0/4: O4 O5 O6
+### Question type 11 (5 training questions; a junction is named in 5 of them; the deciding set has 1.8 sensors on average)
+Example wording (junction names hidden): Consider the time interval from the first time vehicle A (plate XR-A, white sedan) passed junction J? (0 < t <= 80 s) to the first time after that it passed junction J?. Which of the other vehicles (B, C) passed junction J? strictly inside that interval?
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  5/5 (best): O1 O3 O7
+  4/5: O2 O9
+  2/5: O8
+### Question type 12 (2 training questions; a junction is named in 2 of them; the deciding set has 1.5 sensors on average)
+Example wording (junction names hidden): Event 1 = the first time vehicle A (plate XR-A, white sedan) passed junction J?; event 2 = the first time vehicle B (plate XR-B, red suv) passed junction J? (both counted only within 0 < t <= 80 s). Which happened first? Possible values: "first_event" (event 1 strictly earlier), "second_event" (event 2 strictly earlier), "simultaneous" (both happened, at exactly the same time), "not_both" (at least one of the two events did not happen by 80 s).
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/2 (best): O1 O2 O3 O4 O5 O6 O7 O8 O9
+  0/2: O10
+### Question type 13 (4 training questions; a junction is named in 4 of them; the deciding set has 2.2 sensors on average)
+Example wording (junction names hidden): Events: e1 = the first pass of vehicle A (plate XR-A, white sedan) at junction J?; e2 = the first pass of vehicle B (plate XR-B, red suv) at junction J?; e3 = the first pass of vehicle C (plate XR-C, white sedan) at junction J? (each only within 0 < t <= 80 s). For each pair (e1, e2), (e1, e3), (e2, e3), which relations are possible: "before" (the first event strictly earlier), "after" (strictly later), "simultaneous" (both happened, at exactly the same time), "not_both" (at least one of the two did not happen by 80 s)? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  4/4 (best): O1
+  3/4: O2
+  2/4: O3 O7 O8
+### Question type 14 (2 training questions; a junction is named in 0 of them; the deciding set has 1.0 sensors on average)
+Example wording (junction names hidden): On which directed road segments could vehicle B (plate XR-B, red suv) be at time t = 40 s? (A vehicle is on segment P>Q between its arrival at P and its next arrival at Q.)
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/2 (best): O1 O2 O4 O5 O7 O8
+  1/2: O3 O6 O9
+  0/2: O10
+### Question type 15 (2 training questions; a junction is named in 2 of them; the deciding set has 1.5 sensors on average)
+Example wording (junction names hidden): How many times did vehicle A (plate XR-A, white sedan) pass through junction J? during 0 < t <= 80 s? (Every arrival at J? in that window counts once; the first plate sighting at t = 0 does not count.)
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/2 (best): O1 O2 O3 O7 O9
+  1/2: O4 O5 O6 O8 O10
+### Question type 16 (2 training questions; a junction is named in 0 of them; the deciding set has 1.0 sensors on average)
+Example wording (junction names hidden): Which junctions did vehicle A (plate XR-A, white sedan) pass at least twice during 0 < t <= 80 s? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. Every junction of the map is a candidate.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  2/2 (best): O1 O2 O3 O4 O5 O6 O7 O8 O9
+  1/2: O10
+### Question type 17 (5 training questions; a junction is named in 5 of them; the deciding set has 2.2 sensors on average)
+Example wording (junction names hidden): Let region R consist of junctions J?, J?, J? and the directed road segments whose both ends are in R. During 0 <= t <= 80 s, how many seconds in total did vehicle A (plate XR-A, white sedan) spend driving on segments inside R? Time on a segment counts from the departure at one R junction to the arrival at the other (clipped to the window); time on any other segment does not count. The vehicle may enter and leave R several times. If it never drives inside R, the total is 0 (an event that always happens: answer may_not_happen = false). For a time or duration answer, min and max are the earliest and latest possible values; not every value in between need be possible, and only min, max and may_not_happen are evaluated.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  5/5 (best): O1 O2 O7 O8
+  4/5: O3 O6 O9
+  3/5: O4 O5
+### Question type 18 (3 training questions; a junction is named in 3 of them; the deciding set has 1.0 sensors on average)
+Example wording (junction names hidden): Which vehicles, during 0 < t <= 80 s, passed junction J?, later passed junction J?, and after that passed junction J? again?
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  3/3 (best): O1 O2 O3
+  2/3: O8
+  1/3: O6 O7 O9 O10
+### Question type 19 (3 training questions; a junction is named in 3 of them; the deciding set has 1.3 sensors on average)
+Example wording (junction names hidden): After the first time vehicle A (plate XR-A, white sedan) passed junction J?, how many times did it pass junction J? (passes at times strictly after that first pass of J?, up to 80 s)? A pass is an arrival with 0 < t <= 80 s; the first plate sighting at t = 0 is not a pass. 'First' and 'second' are in time order. If it never passed J? by 80 s, the answer is 0.
+Fraction of training questions where the first 5 sensors of each query ordering include a full deciding set:
+  3/3 (best): O1 O2 O3 O7 O8 O9
+  2/3: O4 O5 O6
+  1/3: O10
+
+# Your task
+Write a compact query-and-stop policy for future questions of this task. Structure it by kind of question, each kind identified only by the wording of the question. For each kind say in one or two short lines which sensors to query first (by their position relative to the question and the map, and by kind) and when to stop. Merge kinds that share the same rule. End with general rules: always query full windows [0, now]; before answering, list the alternatives the held evidence still allows and, if queries remain, query a sensor that could decide between them. Do not name specific junctions, sensors, vehicles or worlds. At most 400 words, plain text. Reply with the policy only, between a line BEGIN STRATEGY and a line END STRATEGY.
