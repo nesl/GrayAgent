@@ -1,0 +1,135 @@
+{
+ "note": "Simulation profiles (hetero_v1/heterogeneous_observations). physical_capabilities: what a device class plus processing can produce, status D (default for the documented device class) / C (conditional; conditions listed) / N (not provided) / U (to be verified: no reliable source found). Sources are the [Sx] ids of CAPABILITY_SOURCES.md. exposed_attributes: what the agent receives by default; only D or C fields are ever exposed, and a C field is exposed only under the stated simulation assumption that its conditions hold. These are not hardware guarantees.",
+ "record_base_fields": ["obs_id", "type", "sensor_id", "profile", "junction", "time", "zone", "not_observed"],
+ "profiles": {
+  "lpr_rgb": {
+   "label": "licence-plate-recognition RGB camera",
+   "fov": {"approach_m": 30, "departure_m": 20},
+   "physical_capabilities": {
+    "plate": {"status": "C", "conditions": "pixels on plate (>=130 px one-row plate), camera angle < 30 deg, short shutter, IR at night", "sources": ["S4", "S5"]},
+    "color": {"status": "C", "conditions": "colour/day mode only; lost in IR night mode; accuracy to be verified", "sources": ["S5", "S6"]},
+    "vehicle_type": {"status": "C", "conditions": "analytics option; accuracy to be verified", "sources": ["S5"]},
+    "time": {"status": "D", "sources": ["S5"]},
+    "zone": {"status": "D", "sources": ["S5"]},
+    "entry_direction": {"status": "C", "conditions": "plate tracked across the area of interest", "sources": ["S5"]},
+    "exit_direction": {"status": "C", "conditions": "plate tracked across the area of interest", "sources": ["S5"]},
+    "entry_speed": {"status": "C", "conditions": "camera calibration + tracking; not in the documented LPR event record", "sources": ["S5", "S7"]},
+    "exit_speed": {"status": "C", "conditions": "camera calibration + tracking", "sources": ["S7"]},
+    "avg_speed": {"status": "C", "conditions": "calibrated track", "sources": ["S7"]},
+    "tracklet_id": {"status": "D", "conditions": "within the field of view, for read plates", "sources": ["S5"]},
+    "coverage_completeness": {"status": "N", "conditions": "not guaranteed by any device; in this simulation complete logs are an explicit assumption of the scenario (noise-free sensors)", "sources": ["S4"]}
+   },
+   "exposed_attributes": ["plate", "color", "vehicle_type", "entry_direction", "exit_direction"],
+   "assumed_conditions": "plate legible (L1-L4 of CAPABILITY_SOURCES.md met), daytime colour mode, plate tracked across the area of interest"
+  },
+  "appearance_rgb": {
+   "label": "appearance / motion RGB camera (no reliable plate)",
+   "fov": {"approach_m": 40, "departure_m": 40},
+   "physical_capabilities": {
+    "plate": {"status": "N", "sources": []},
+    "color": {"status": "C", "conditions": "daytime colour mode; accuracy to be verified", "sources": ["S6"]},
+    "vehicle_type": {"status": "C", "conditions": "video image processor classification", "sources": ["S1", "S3"]},
+    "time": {"status": "D", "sources": ["S3"]},
+    "zone": {"status": "D", "sources": ["S3"]},
+    "entry_direction": {"status": "C", "conditions": "tracking mode (Kalman tracking VIP)", "sources": ["S3"]},
+    "exit_direction": {"status": "C", "conditions": "tracking mode", "sources": ["S3"]},
+    "entry_speed": {"status": "C", "conditions": "calibration + tracking, or tripline zone of known length", "sources": ["S3", "S7"]},
+    "exit_speed": {"status": "C", "conditions": "calibration + tracking", "sources": ["S3", "S7"]},
+    "avg_speed": {"status": "C", "conditions": "calibrated track", "sources": ["S7"]},
+    "tracklet_id": {"status": "C", "conditions": "tracking mode", "sources": ["S3"]},
+    "coverage_completeness": {"status": "N", "conditions": "simulation assumption only", "sources": ["S3"]}
+   },
+   "exposed_attributes": ["color", "vehicle_type", "entry_direction", "exit_direction", "tracklet_id"],
+   "assumed_conditions": "daytime colour mode, tracking mode on; no calibration assumed, so no speed is exposed"
+  },
+  "presence": {
+   "label": "pass / occupancy detector (single inductive loop or magnetometer)",
+   "fov": {"approach_m": 0, "departure_m": 0},
+   "physical_capabilities": {
+    "plate": {"status": "N", "sources": ["S1"]},
+    "color": {"status": "N", "sources": ["S1"]},
+    "vehicle_type": {"status": "C", "conditions": "classifier electronics (loops); a single magnetometer: N", "sources": ["S1", "S10"]},
+    "time": {"status": "D", "sources": ["S1", "S3"]},
+    "zone": {"status": "D", "conditions": "detection zone in one lane", "sources": ["S1", "S10"]},
+    "entry_direction": {"status": "N", "conditions": "single sensor; a loop pair gives direction (C) [S11]", "sources": ["S11"]},
+    "exit_direction": {"status": "N", "sources": []},
+    "entry_speed": {"status": "N", "conditions": "single sensor only estimates from an assumed vehicle length; a sensor pair (speed trap) gives a point speed (C)", "sources": ["S1", "S2", "S10"]},
+    "exit_speed": {"status": "N", "sources": ["S1"]},
+    "avg_speed": {"status": "N", "conditions": "a pair gives spacing / time over the trap, not over a field of view", "sources": ["S2", "S10"]},
+    "tracklet_id": {"status": "N", "sources": ["S1"]},
+    "coverage_completeness": {"status": "N", "conditions": "simulation assumption only", "sources": ["S2", "S3"]}
+   },
+   "exposed_attributes": [],
+   "assumed_conditions": "single detector at the junction; equivalent to the old gray motion sensor"
+  },
+  "radar": {
+   "label": "traffic radar with tracking (Doppler / FMCW)",
+   "fov": {"approach_m": 40, "departure_m": 40},
+   "physical_capabilities": {
+    "plate": {"status": "N", "conditions": "the tracker's object id is a track number, not a vehicle identity", "sources": ["S8"]},
+    "color": {"status": "N", "sources": ["S8"]},
+    "vehicle_type": {"status": "C", "conditions": "length-based classes, '>80%' typical", "sources": ["S8"]},
+    "time": {"status": "D", "sources": ["S8"]},
+    "zone": {"status": "D", "conditions": "range + azimuth -> X/Y", "sources": ["S8"]},
+    "entry_direction": {"status": "C", "conditions": "heading from the tracker", "sources": ["S8"]},
+    "exit_direction": {"status": "C", "conditions": "heading from the tracker", "sources": ["S8"]},
+    "entry_speed": {"status": "C", "conditions": "along-road speed only from the tracker's absolute velocity with known mounting geometry; the raw radial speed is NOT the along-road speed (cosine effect)", "sources": ["S8", "S9"]},
+    "exit_speed": {"status": "C", "conditions": "as entry_speed", "sources": ["S8", "S9"]},
+    "avg_speed": {"status": "C", "conditions": "from tracked X/Y over time", "sources": ["S8"]},
+    "radial_speed": {"status": "D", "conditions": "raw Doppler measurement; not exposed (it is not the road speed)", "sources": ["S8", "S9"]},
+    "tracklet_id": {"status": "D", "conditions": "tracking models (object id)", "sources": ["S8"]},
+    "coverage_completeness": {"status": "N", "conditions": "the datasheet states detection probability < 100%; simulation assumption only", "sources": ["S8"]}
+   },
+   "exposed_attributes": ["entry_direction", "exit_direction", "entry_speed", "exit_speed", "avg_speed", "fov_interval"],
+   "assumed_conditions": "tracking radar with known mounting geometry, reporting along-road speed from the tracker (not the raw radial speed)"
+  },
+  "acoustic": {
+   "label": "microphone / microphone array",
+   "fov": {"approach_m": 0, "departure_m": 0},
+   "physical_capabilities": {
+    "plate": {"status": "N", "sources": ["S1"]},
+    "color": {"status": "N", "sources": []},
+    "vehicle_type": {"status": "U", "conditions": "research only, isolated pass-bys", "sources": ["S13"]},
+    "time": {"status": "D", "sources": ["S12", "S13"]},
+    "zone": {"status": "C", "conditions": "bearing only; lane zones need a beamforming array", "sources": ["S1", "S3", "S12"]},
+    "bearing_deg": {"status": "C", "conditions": "array; the bearing of the SOUND SOURCE, not the travel direction", "sources": ["S12"]},
+    "entry_direction": {"status": "C", "conditions": "only from the bearing trend over time; 65% in real traffic", "sources": ["S12", "S13"]},
+    "exit_direction": {"status": "C", "conditions": "as entry_direction", "sources": ["S12"]},
+    "entry_speed": {"status": "U", "sources": []},
+    "exit_speed": {"status": "U", "sources": []},
+    "avg_speed": {"status": "U", "conditions": "per vehicle not sourced; lane average over a period only", "sources": ["S3"]},
+    "tracklet_id": {"status": "C", "conditions": "research only", "sources": ["S15"]},
+    "coverage_completeness": {"status": "N", "conditions": "two vehicles meeting in front of the array give one detection", "sources": ["S12"]}
+   },
+   "exposed_attributes": [],
+   "assumed_conditions": "acoustic pass-by events only; bearing, direction, speed and class are not exposed in this version"
+  },
+  "event_camera": {
+   "label": "event camera (dynamic vision sensor)",
+   "fov": {"approach_m": 25, "departure_m": 25},
+   "physical_capabilities": {
+    "plate": {"status": "N", "conditions": "no texture in events", "sources": ["S18"]},
+    "color": {"status": "N", "conditions": "standard event stream; C only for a colour sensor variant", "sources": ["S16", "S17", "S18"]},
+    "vehicle_type": {"status": "C", "conditions": "detector classes, static roadside set-up", "sources": ["S18"]},
+    "time": {"status": "D", "sources": ["S16"]},
+    "zone": {"status": "D", "conditions": "pixel zone; road zone needs calibration", "sources": ["S16"]},
+    "entry_direction": {"status": "C", "conditions": "tracking", "sources": ["S16", "S18"]},
+    "exit_direction": {"status": "C", "conditions": "tracking", "sources": ["S16", "S18"]},
+    "entry_speed": {"status": "U", "sources": []},
+    "exit_speed": {"status": "U", "sources": []},
+    "avg_speed": {"status": "U", "sources": []},
+    "tracklet_id": {"status": "C", "conditions": "IoU tracking (MOTA 0.18 on eTraM)", "sources": ["S18"]},
+    "coverage_completeness": {"status": "N", "conditions": "stopped vehicles produce no events", "sources": ["S16", "S18"]}
+   },
+   "exposed_attributes": ["entry_direction", "exit_direction"],
+   "assumed_conditions": "tracking on; vehicles keep moving through the junction (no stopping in these scenarios)"
+  },
+  "lpr_rgb_restricted": {
+   "label": "licence-plate camera with restricted access (anonymous pass events only)",
+   "fov": {"approach_m": 30, "departure_m": 20},
+   "physical_capabilities": "same as lpr_rgb",
+   "exposed_attributes": [],
+   "assumed_conditions": "the device reads plates, but the agent is only given anonymous pass events (access policy)"
+  }
+ }
+}
